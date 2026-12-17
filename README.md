@@ -141,11 +141,13 @@ sudo make uninstall
 
 `eyecalib` runs in two phases:
 
-**Phase 1 — Native Tobii calibration** via `tobii_calibration_*` API:
-Adapts the tracker firmware to the user's eyes so the Stream Engine
-delivers normalized [0..1] gaze coordinates. Without this step, raw
-gaze values can be far outside [0..1] and the mesh calibration cannot
-work correctly.
+**Phase 1 — Native Tobii calibration** via `tobii_calibration_*` API
+(optional):
+Adapts the tracker firmware to the user's eyes. Many devices, including
+the Tobii 4C over `tobii-ttp://`, return error 2 (not supported). In
+that case `eyecalib` skips this phase and continues with the mesh
+calibration. The raw gaze then depends on the Tobii profile (see
+Installation); without a profile it can lie outside [0..1].
 
 **Phase 2 — Mesh calibration** (barycentric warp):
 Collects gaze samples at 9 screen positions and builds the correction
@@ -184,7 +186,7 @@ Phase 1: Native Tobii calibration
     -> tobii_calibration_collect_data_2d (9 points)
     -> tobii_calibration_compute_and_apply
     -> tobii_calibration_stop
-    -> tracker now delivers normalized [0..1] gaze
+    -> skipped if the device returns err=2 (not supported)
 
 Phase 2: Mesh calibration
     -> fullscreen targets

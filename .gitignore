@@ -11,3 +11,11 @@ examples/test/example
 
 eyecalib
 eyemouse
+*~
+*.deb
+/diff
+/out
+/out.txt
+/eyecalib.log
+/examples/gaze_test
+/tobii_engine/usr/share/tobii_engine/

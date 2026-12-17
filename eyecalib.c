@@ -735,9 +735,9 @@ int run_tobii_calibration(
 
         fprintf(
             stderr,
-            "No existing calibration found.\n"
-            "Please calibrate using Tobii Pro Eye Tracker Manager\n"
-            "or tobii_engine service before running eyecalib.\n\n");
+            "Native calibration not supported on this device (err=%d),\n"
+            "using mesh calibration only.\n\n",
+            err);
 
         return 0;
     }

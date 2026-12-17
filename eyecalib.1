@@ -17,9 +17,10 @@ under Linux/X11.
 Uses the
 .B tobii_calibration_*
 API to adapt the tracker firmware to the user's eyes.
-Without this step the Stream Engine delivers raw gaze coordinates
-that can be far outside the normalized [0..1] range, making the
-mesh calibration unreliable.
+This phase is optional: devices that return error 2 (not supported),
+such as the Tobii 4C over tobii-ttp://, skip it and
+.B eyecalib
+continues with the mesh calibration.
 
 .SS Phase 2: Mesh calibration
 
